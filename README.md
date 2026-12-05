@@ -28,8 +28,6 @@
   <img src="https://img.shields.io/badge/Supabase-3FCF8E?style=for-the-badge&logo=supabase&logoColor=white" />
 </p>
 
----
 
-<sub>Built with Python & SVG animation · Auto-refreshed daily via GitHub Actions</sub>
 
 </div>
