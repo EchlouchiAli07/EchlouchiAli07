@@ -15,7 +15,14 @@ from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageOps
 
 # Characters ordered from lightest to densest. On a dark terminal background,
 # dense characters look bright, so bright pixels get dense characters.
-RAMP = " .'`^\",:;Il!i><~+_-?][}{1)(|/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$"
+RAMPS = {
+    # 70 levels: most detail, but neighbouring glyphs differ a lot and read as noise.
+    "fine": " .'`^\",:;Il!i><~+_-?][}{1)(|/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$",
+    # Short ramps: flat areas stay calm, so eyes, glasses and beard stand out.
+    "medium": " .,:;i1tfLCG08@",
+    "smooth": " .:-=+*#%@",
+}
+RAMP = RAMPS["fine"]
 
 SVG_W, SVG_H = 370, 520
 PAD_X = 15
@@ -63,7 +70,7 @@ def crop_to_subject(img, fg, keep_w=0.64, margin=0.02):
     return img.crop(box), fg[box[1]:box[3], box[0]:box[2]]
 
 
-def build_cells(src, cols, keep_w=0.64, gamma=0.85):
+def build_cells(src, cols, keep_w=0.64, gamma=0.85, ramp=RAMP, sharpen=220):
     img = Image.open(src).convert("RGB")
     fg = foreground_mask(img)
     img, fg = crop_to_subject(img, fg, keep_w)
@@ -78,7 +85,7 @@ def build_cells(src, cols, keep_w=0.64, gamma=0.85):
     gray = ImageOps.grayscale(img)
     gray = ImageOps.equalize(gray, mask=fg_img)  # spread the subject's tones
     gray = Image.blend(ImageOps.grayscale(img), gray, 0.55)
-    gray = gray.filter(ImageFilter.UnsharpMask(radius=8, percent=220, threshold=1))
+    gray = gray.filter(ImageFilter.UnsharpMask(radius=8, percent=sharpen, threshold=1))
     tone = np.asarray(gray.resize((cols, rows), Image.Resampling.LANCZOS), dtype=np.float32) / 255.0
     color = np.asarray(img.resize((cols, rows), Image.Resampling.BOX), dtype=np.float32) / 255.0
     cover = np.asarray(
@@ -91,7 +98,7 @@ def build_cells(src, cols, keep_w=0.64, gamma=0.85):
     t = np.clip((tone - lo) / (hi - lo), 0, 1) ** gamma
     # Keep a faint texture in very dark areas (hair, suit) so the silhouette stays visible.
     t = 0.12 + 0.88 * t
-    idx = np.clip((t * (len(RAMP) - 1)).round().astype(int), 1, len(RAMP) - 1)
+    idx = np.clip((t * (len(ramp) - 1)).round().astype(int), 1, len(ramp) - 1)
 
     # Colors: lift dark ones so they stay readable on #0d1117, then quantize to a small palette.
     v = color.max(axis=2, keepdims=True)
@@ -108,7 +115,7 @@ def build_cells(src, cols, keep_w=0.64, gamma=0.85):
         row = []
         for x in range(cols):
             if inside[y, x]:
-                row.append((RAMP[idx[y, x]], int(labels[y, x])))
+                row.append((ramp[idx[y, x]], int(labels[y, x])))
             else:
                 row.append((" ", None))
         grid.append(row)
@@ -189,11 +196,13 @@ def main():
     ap.add_argument("--cols", type=int, default=92)
     ap.add_argument("--out", default="portrait.svg")
     ap.add_argument("--keep-w", type=float, default=0.55, help="share of the photo width kept around the head")
-    ap.add_argument("--gamma", type=float, default=1.3, help=">1 darkens mid-tones so facial features stand out")
+    ap.add_argument("--gamma", type=float, default=1.1, help=">1 darkens mid-tones so facial features stand out")
+    ap.add_argument("--ramp", choices=RAMPS, default="medium")
+    ap.add_argument("--sharpen", type=int, default=150, help="unsharp-mask strength, in percent")
     ap.add_argument("--txt", help="also write the plain ASCII art to this file")
     a = ap.parse_args()
 
-    grid, palette, font_size, line_h, rows = build_cells(a.src, a.cols, a.keep_w, a.gamma)
+    grid, palette, font_size, line_h, rows = build_cells(a.src, a.cols, a.keep_w, a.gamma, RAMPS[a.ramp], a.sharpen)
     art_bottom = ART_TOP + rows * line_h
     if art_bottom > SVG_H - FOOTER_H:
         raise SystemExit(f"art too tall ({art_bottom:.0f}px); lower --cols")
