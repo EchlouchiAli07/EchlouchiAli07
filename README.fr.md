@@ -8,8 +8,8 @@
 
 <br><br>
 
-<img src="./portrait.svg" width="365" alt="Portrait ASCII d'Ali Echlouchi" />
-<img src="./info-card-fr.svg" width="485" alt="Carte neofetch d'Ali Echlouchi" />
+<img src="./portrait.svg" width="42.5%" alt="Portrait ASCII d'Ali Echlouchi" />
+<img src="./info-card-fr.svg" width="56.5%" alt="Carte neofetch d'Ali Echlouchi" />
 
 <br><br>
 
