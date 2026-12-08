@@ -4,7 +4,8 @@ Usage (from the repo root):
     python scripts/make_portrait_svg.py [--src photo.png] [--cols 92] [--out portrait.svg]
 
 Only needs Pillow + numpy. Works on a photo with a plain light background
-(the background is removed by flood-filling from the image borders).
+(the background is removed by flood-filling from the image borders). For a photo
+with a colored background, replace the background with white first.
 """
 import argparse
 import html
@@ -51,7 +52,10 @@ def crop_to_subject(img, fg, keep_w=0.64, margin=0.02):
     ys, xs = np.nonzero(fg)
     h, w = fg.shape
     top = max(ys.min() - int(h * margin), 0)
-    cx = (xs.min() + xs.max()) // 2
+    # Center on the head (upper part of the subject), not on the whole silhouette:
+    # with a turned body the shoulders would pull the face off-center.
+    head = ys < ys.min() + int((ys.max() - ys.min()) * 0.4)
+    cx = int(xs[head].min() + xs[head].max()) // 2
     half = int(w * keep_w) // 2
     left, right = max(cx - half, 0), min(cx + half, w)
     height = min(int((right - left) * ART_H_MAX / ART_W), h - top)
@@ -59,10 +63,10 @@ def crop_to_subject(img, fg, keep_w=0.64, margin=0.02):
     return img.crop(box), fg[box[1]:box[3], box[0]:box[2]]
 
 
-def build_cells(src, cols):
+def build_cells(src, cols, keep_w=0.64, gamma=0.85):
     img = Image.open(src).convert("RGB")
     fg = foreground_mask(img)
-    img, fg = crop_to_subject(img, fg)
+    img, fg = crop_to_subject(img, fg, keep_w)
 
     cell_w = ART_W / cols
     font_size = cell_w / CHAR_ASPECT
@@ -84,7 +88,7 @@ def build_cells(src, cols):
 
     # Stretch tones of the subject only, then a gentle gamma.
     lo, hi = np.percentile(tone[inside], [2, 99])
-    t = np.clip((tone - lo) / (hi - lo), 0, 1) ** 0.85
+    t = np.clip((tone - lo) / (hi - lo), 0, 1) ** gamma
     # Keep a faint texture in very dark areas (hair, suit) so the silhouette stays visible.
     t = 0.12 + 0.88 * t
     idx = np.clip((t * (len(RAMP) - 1)).round().astype(int), 1, len(RAMP) - 1)
@@ -181,13 +185,15 @@ def make_svg(grid, palette, font_size, line_h, rows):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--src", default="photo/portrait-professionnel (1).png")
+    ap.add_argument("--src", default="photo/portrait-blue-whitebg.png")
     ap.add_argument("--cols", type=int, default=92)
     ap.add_argument("--out", default="portrait.svg")
+    ap.add_argument("--keep-w", type=float, default=0.55, help="share of the photo width kept around the head")
+    ap.add_argument("--gamma", type=float, default=1.3, help=">1 darkens mid-tones so facial features stand out")
     ap.add_argument("--txt", help="also write the plain ASCII art to this file")
     a = ap.parse_args()
 
-    grid, palette, font_size, line_h, rows = build_cells(a.src, a.cols)
+    grid, palette, font_size, line_h, rows = build_cells(a.src, a.cols, a.keep_w, a.gamma)
     art_bottom = ART_TOP + rows * line_h
     if art_bottom > SVG_H - FOOTER_H:
         raise SystemExit(f"art too tall ({art_bottom:.0f}px); lower --cols")
