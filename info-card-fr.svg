@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 520" width="490" height="520">
+  <style>
+    .card-bg { fill: #0d1117; rx: 10px; ry: 10px; }
+    .card-border { stroke: #30363d; stroke-width: 1; fill: none; rx: 10px; ry: 10px; }
+    .term-title { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 11px; fill: #8b949e; }
+    .user-header { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 14px; font-weight: bold; fill: #58a6ff; }
+    .separator { stroke: #30363d; stroke-width: 1; }
+    .row-key { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 11.5px; font-weight: bold; }
+    .row-val { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 11.5px; fill: #c9d1d9; }
+    .color-block { rx: 3px; ry: 3px; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .anim-row { opacity: 0; animation: fadeIn 0.4s ease-out forwards; }
+  </style>
+  <rect width="490" height="520" class="card-bg" />
+  <rect width="490" height="520" class="card-border" />
+  <circle cx="15" cy="14" r="4.5" fill="#ff5f56" />
+  <circle cx="28" cy="14" r="4.5" fill="#ffbd2e" />
+  <circle cx="41" cy="14" r="4.5" fill="#27c93f" />
+  <text x="245" y="17" class="term-title" text-anchor="middle">echlouchi@portfolio ~ neofetch</text>
+  <g class="anim-row" style="animation-delay: 0.1s;">
+    <text x="24" y="48" class="user-header">Ali Echlouchi</text>
+    <text x="129" y="48" font-family="monospace" font-size="14" fill="#8b949e">@</text>
+    <text x="144" y="48" font-family="monospace" font-size="14" fill="#79c0ff">EchlouchiAli07</text>
+    <line x1="24" y1="58" x2="466" y2="58" class="separator" />
+  </g>
+  <g class="anim-row" style="animation-delay: 0.15s;">
+    <text x="24" y="82" class="row-key" fill="#79c0ff">OS:</text>
+    <text x="139" y="82" class="row-val">Master IS2IA @ ESISA Fès (2025 - 2027)</text>
+  </g>
+  <g class="anim-row" style="animation-delay: 0.21s;">
+    <text x="24" y="109" class="row-key" fill="#7ee787">Rôle:</text>
+    <text x="139" y="109" class="row-val">Étudiant ingénieur IA &amp; Full-Stack</text>
+  </g>
+  <g class="anim-row" style="animation-delay: 0.27s;">
+    <text x="24" y="136" class="row-key" fill="#d2a8ff">Statut:</text>
+    <text x="139" y="136" class="row-val">Recherche un stage PFE (fév. 2027)</text>
+  </g>
+  <g class="anim-row" style="animation-delay: 0.33s;">
+    <text x="24" y="163" class="row-key" fill="#c9d1d9">IA / ML:</text>
+    <text x="139" y="163" class="row-val">ML (scikit-learn), NLP (CamemBERT)</text>
+  </g>
+  <g class="anim-row" style="animation-delay: 0.39s;">
+    <text x="24" y="190" class="row-key" fill="#c9d1d9">LLM:</text>
+    <text x="139" y="190" class="row-val">Gemini 1.5, OpenRouter API, IA hybride</text>
+  </g>
+  <g class="anim-row" style="animation-delay: 0.45s;">
+    <text x="24" y="217" class="row-key" fill="#c9d1d9">Full-Stack:</text>
+    <text x="139" y="217" class="row-val">Next.js 15/16, NestJS 11, FastAPI, React 19</text>
+  </g>
+  <g class="anim-row" style="animation-delay: 0.51s;">
+    <text x="24" y="244" class="row-key" fill="#c9d1d9">Langages:</text>
+    <text x="139" y="244" class="row-val">TypeScript, Python, JavaScript, SQL</text>
+  </g>
+  <g class="anim-row" style="animation-delay: 0.57s;">
+    <text x="24" y="271" class="row-key" fill="#c9d1d9">Bases:</text>
+    <text x="139" y="271" class="row-val">PostgreSQL, Supabase, TypeORM, MongoDB</text>
+  </g>
+  <g class="anim-row" style="animation-delay: 0.63s;">
+    <text x="24" y="298" class="row-key" fill="#8b949e">Expérience:</text>
+    <text x="139" y="298" class="row-val">CHU Hassan II (Scoring Triage IA)</text>
+  </g>
+  <g class="anim-row" style="animation-delay: 0.69s;">
+    <text x="24" y="325" class="row-key" fill="#8b949e">ERP COD:</text>
+    <text x="139" y="325" class="row-val">Business Partners (Next.js 16, Supabase)</text>
+  </g>
+  <g class="anim-row" style="animation-delay: 0.75s;">
+    <text x="24" y="352" class="row-key" fill="#8b949e">Projets:</text>
+    <text x="139" y="352" class="row-val">EnergyAI SaaS, Chatbot interactif PFA</text>
+  </g>
+  <g class="anim-row" style="animation-delay: 0.81s;">
+    <text x="24" y="379" class="row-key" fill="#8b949e">Certifs:</text>
+    <text x="139" y="379" class="row-val">Cisco Ethical Hacker, IBM Data Analysis</text>
+  </g>
+  <g class="anim-row" style="animation-delay: 0.87s;">
+    <text x="24" y="406" class="row-key" fill="#8b949e">Langues:</text>
+    <text x="139" y="406" class="row-val">Français (TCF B2), anglais (inter.), arabe</text>
+  </g>
+  <g class="anim-row" style="animation-delay: 1.08s;">
+    <line x1="24" y1="468" x2="466" y2="468" class="separator" />
+    <rect x="24" y="480" width="26" height="10" fill="#484f58" class="color-block" />
+    <rect x="54" y="480" width="26" height="10" fill="#ff7b72" class="color-block" />
+    <rect x="84" y="480" width="26" height="10" fill="#7ee787" class="color-block" />
+    <rect x="114" y="480" width="26" height="10" fill="#ffa657" class="color-block" />
+    <rect x="144" y="480" width="26" height="10" fill="#79c0ff" class="color-block" />
+    <rect x="174" y="480" width="26" height="10" fill="#d2a8ff" class="color-block" />
+    <rect x="204" y="480" width="26" height="10" fill="#a5d6ff" class="color-block" />
+    <rect x="24" y="494" width="26" height="10" fill="#6e7681" class="color-block" />
+    <rect x="54" y="494" width="26" height="10" fill="#ffa198" class="color-block" />
+    <rect x="84" y="494" width="26" height="10" fill="#56d364" class="color-block" />
+    <rect x="114" y="494" width="26" height="10" fill="#e3b341" class="color-block" />
+    <rect x="144" y="494" width="26" height="10" fill="#58a6ff" class="color-block" />
+    <rect x="174" y="494" width="26" height="10" fill="#bc8cff" class="color-block" />
+    <rect x="204" y="494" width="26" height="10" fill="#39c5cf" class="color-block" />
+  </g>
+</svg>

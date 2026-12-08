@@ -1,6 +1,40 @@
 import os
 
-def generate_info_card(output_path="info-card.svg"):
+ROWS = {
+    "en": lambda key, hi, acc, val, sub: [
+        ("OS", "Master IS2IA @ ESISA Fès (2025 - 2027)", key),
+        ("Role", "AI & Full-Stack Engineer Student", hi),
+        ("Status", "Looking for PFE Internship (Feb 2027)", acc),
+        ("AI / ML", "ML (scikit-learn), NLP (CamemBERT)", val),
+        ("LLM Integration", "Gemini 1.5, OpenRouter API, Hybrid AI", val),
+        ("Full-Stack", "Next.js 15/16, NestJS 11, FastAPI, React 19", val),
+        ("Languages", "TypeScript, Python, JavaScript, SQL", val),
+        ("Databases", "PostgreSQL, Supabase, TypeORM, MongoDB", val),
+        ("Experience", "CHU Hassan II (Scoring Triage IA)", sub),
+        ("ERP COD", "Business Partners (Next.js 16, Supabase)", sub),
+        ("Projects", "EnergyAI SaaS, Interactive Chatbot PFA", sub),
+        ("Certs", "Cisco Ethical Hacker, IBM Data Analysis", sub),
+        ("Spoken", "French (TCF B2), English (Inter.), Arabic", sub),
+    ],
+    "fr": lambda key, hi, acc, val, sub: [
+        ("OS", "Master IS2IA @ ESISA Fès (2025 - 2027)", key),
+        ("Rôle", "Étudiant ingénieur IA & Full-Stack", hi),
+        ("Statut", "Recherche un stage PFE (fév. 2027)", acc),
+        ("IA / ML", "ML (scikit-learn), NLP (CamemBERT)", val),
+        ("LLM", "Gemini 1.5, OpenRouter API, IA hybride", val),
+        ("Full-Stack", "Next.js 15/16, NestJS 11, FastAPI, React 19", val),
+        ("Langages", "TypeScript, Python, JavaScript, SQL", val),
+        ("Bases", "PostgreSQL, Supabase, TypeORM, MongoDB", val),
+        ("Expérience", "CHU Hassan II (Scoring Triage IA)", sub),
+        ("ERP COD", "Business Partners (Next.js 16, Supabase)", sub),
+        ("Projets", "EnergyAI SaaS, Chatbot interactif PFA", sub),
+        ("Certifs", "Cisco Ethical Hacker, IBM Data Analysis", sub),
+        ("Langues", "Français (TCF B2), anglais (inter.), arabe", sub),
+    ],
+}
+
+
+def generate_info_card(output_path="info-card.svg", lang="en"):
     width = 490
     height = 520
     padding_x = 24
@@ -13,21 +47,7 @@ def generate_info_card(output_path="info-card.svg"):
     accent_color = "#d2a8ff"   # Soft purple
     sub_color = "#8b949e"      # Muted gray
     
-    rows = [
-        ("OS", "Master IS2IA @ ESISA Fès (2025 - 2027)", key_color),
-        ("Role", "AI & Full-Stack Engineer Student", highlight_color),
-        ("Status", "Looking for PFE Internship (Feb 2027)", accent_color),
-        ("AI / ML", "ML (scikit-learn), NLP (CamemBERT)", val_color),
-        ("LLM Integration", "Gemini 1.5, OpenRouter API, Hybrid AI", val_color),
-        ("Full-Stack", "Next.js 15/16, NestJS 11, FastAPI, React 19", val_color),
-        ("Languages", "TypeScript, Python, JavaScript, SQL", val_color),
-        ("Databases", "PostgreSQL, Supabase, TypeORM, MongoDB", val_color),
-        ("Experience", "CHU Hassan II (Scoring Triage IA)", sub_color),
-        ("ERP COD", "Business Partners (Next.js 16, Supabase)", sub_color),
-        ("Projects", "EnergyAI SaaS, Interactive Chatbot PFA", sub_color),
-        ("Certs", "Cisco Ethical Hacker, IBM Data Analysis", sub_color),
-        ("Languages", "French (TCF B2), English (Inter.), Arabic", sub_color),
-    ]
+    rows = ROWS[lang](key_color, highlight_color, accent_color, val_color, sub_color)
     
     svg = []
     svg.append(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}">')
@@ -106,4 +126,5 @@ def generate_info_card(output_path="info-card.svg"):
     print(f"Info Card SVG saved to {output_path}")
 
 if __name__ == "__main__":
-    generate_info_card("info-card.svg")
+    generate_info_card("info-card.svg", "en")
+    generate_info_card("info-card-fr.svg", "fr")

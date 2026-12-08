@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 190" width="860" height="190">
+  <style>
+    text{font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace}
+    .title{font-size:11px;fill:#8b949e}
+    .in{opacity:0;animation:in .45s ease-out forwards}
+    @keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  </style>
+  <rect x="0.5" y="0.5" width="859" height="189" rx="10" fill="#0d1117" stroke="#30363d"/>
+  <circle cx="15" cy="14" r="4.5" fill="#ff5f56"/>
+  <circle cx="28" cy="14" r="4.5" fill="#ffbd2e"/>
+  <circle cx="41" cy="14" r="4.5" fill="#27c93f"/>
+  <text x="430" y="18" text-anchor="middle" class="title">echlouchi@github:~$ ./stats.sh</text>
+  <g class="in" style="animation-delay:.15s">
+    <rect x="16" y="34" width="408" height="140" rx="8" fill="#161b22" stroke="#30363d"/>
+    <text x="32" y="56" font-size="10.5" fill="#8b949e">activité · 12 derniers mois</text>
+    <text x="32.0" y="92" font-size="22" font-weight="bold" fill="#7ee787">74</text>
+    <text x="32.0" y="110" font-size="10.5" fill="#8b949e">jours actifs</text>
+    <text x="220.0" y="92" font-size="22" font-weight="bold" fill="#58a6ff">2.2</text>
+    <text x="220.0" y="110" font-size="10.5" fill="#8b949e">par jour actif</text>
+    <text x="32.0" y="148" font-size="22" font-weight="bold" fill="#ffa657">23</text>
+    <text x="32.0" y="166" font-size="10.5" fill="#8b949e">meilleur jour · 27 sept. 2026</text>
+    <text x="220.0" y="148" font-size="17" font-weight="bold" fill="#d2a8ff">dimanches</text>
+    <text x="220.0" y="166" font-size="10.5" fill="#8b949e">jour le plus actif</text>
+  </g>
+  <g class="in" style="animation-delay:.3s">
+    <rect x="436" y="34" width="408" height="140" rx="8" fill="#161b22" stroke="#30363d"/>
+    <text x="452" y="56" font-size="10.5" fill="#8b949e">langages · 6 dépôts</text>
+    <clipPath id="bar"><rect x="452" y="70" width="376" height="10" rx="5"/></clipPath>
+    <g clip-path="url(#bar)">
+      <rect x="452.0" y="70" width="166.9" height="10" fill="#3178c6"/>
+      <rect x="618.4" y="70" width="112.4" height="10" fill="#f1e05a"/>
+      <rect x="730.3" y="70" width="67.4" height="10" fill="#3572A5"/>
+      <rect x="797.2" y="70" width="22.9" height="10" fill="#00B4AB"/>
+      <rect x="819.6" y="70" width="8.8" height="10" fill="#6e7681"/>
+    </g>
+    <circle cx="457.0" cy="104" r="5" fill="#3178c6"/>
+    <text x="468.0" y="108" font-size="12" fill="#c9d1d9">TypeScript<tspan fill="#8b949e"> 44.2%</tspan></text>
+    <circle cx="645.0" cy="104" r="5" fill="#f1e05a"/>
+    <text x="656.0" y="108" font-size="12" fill="#c9d1d9">JavaScript<tspan fill="#8b949e"> 29.8%</tspan></text>
+    <circle cx="457.0" cy="128" r="5" fill="#3572A5"/>
+    <text x="468.0" y="132" font-size="12" fill="#c9d1d9">Python<tspan fill="#8b949e"> 17.8%</tspan></text>
+    <circle cx="645.0" cy="128" r="5" fill="#00B4AB"/>
+    <text x="656.0" y="132" font-size="12" fill="#c9d1d9">Dart<tspan fill="#8b949e"> 6.0%</tspan></text>
+    <circle cx="457.0" cy="152" r="5" fill="#6e7681"/>
+    <text x="468.0" y="156" font-size="12" fill="#c9d1d9">Autres<tspan fill="#8b949e"> 2.2%</tspan></text>
+  </g>
+</svg>

@@ -21,7 +21,13 @@ jobs:
       - run: pip install -r scripts/requirements.txt
       - run: python scripts/fetch_contributions.py
       - run: python scripts/render_heatmap_svg.py
+      # Languages of private repos need a token with repo read access (secret STATS_TOKEN).
+      # Without it the step keeps the last data/languages.json.
+      - run: python scripts/fetch_languages.py
+        env:
+          STATS_TOKEN: ${{ secrets.STATS_TOKEN }}
+      - run: python scripts/make_stats_svg.py
       - uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "chore: refresh contribution graph [skip ci]"
-          file_pattern: "data/contributions.json contrib-heatmap.svg"
+          file_pattern: "data/contributions.json data/languages.json contrib-heatmap.svg stats-en.svg stats-fr.svg"
